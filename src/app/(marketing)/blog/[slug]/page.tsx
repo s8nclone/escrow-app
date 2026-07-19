@@ -3,16 +3,17 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Badge } from '@/components/ui/Badge';
 import { CTASection } from '@/components/sections/CTASection';
-import { blog } from '@/lib/data';
+import { blogPosts } from '@/lib/data/blog';
 
 export async function generateStaticParams() {
-  return blog.map((post) => ({
+  return blogPosts.map((post) => ({
     slug: post.slug,
   }));
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const post = blog.find((p) => p.slug === params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const post = blogPosts.find((p) => p.slug === slug);
   if (!post) return { title: 'Post Not Found' };
   
   return {
@@ -21,8 +22,9 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   };
 }
 
-export default function BlogPostPage({ params }: { params: { slug: string } }) {
-  const post = blog.find((p) => p.slug === params.slug);
+export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const post = blogPosts.find((p) => p.slug === slug);
   
   if (!post) {
     notFound();
@@ -57,7 +59,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
       <CTASection 
         title="Start your secure transaction today"
         subtitle="Join thousands of users who trust SecureEscrow."
-        primaryAction={{ label: 'Contact Us', href: '/contact' }}
+        primaryCTA={{ text: 'Contact Us', href: '/contact' }}
       />
     </main>
   );

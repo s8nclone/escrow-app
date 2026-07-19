@@ -21,62 +21,55 @@ export default function SecurityPage() {
         subtitle="We employ military-grade encryption, rigorous compliance standards, and robust operational protocols to ensure every dollar is safe."
       />
 
-      <section className="py-16 md:py-24 bg-[#FAFAFA]">
-        <div className="container mx-auto px-4">
-          <SecurityBadges 
-            title="Comprehensive Protection"
-            subtitle="Security isn't an afterthought—it's built into every layer of our platform."
-          />
-        </div>
-      </section>
+      <SecurityBadges />
 
-      <section className="py-16 md:py-24">
+      <section className="py-16 md:py-24 bg-dark text-white border-t border-white/10">
         <div className="container mx-auto px-4 max-w-5xl">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
             <div>
               <div className="w-12 h-12 bg-[#E8EFFF] rounded-full flex items-center justify-center mb-6">
                 <Lock className="w-6 h-6 text-[#0052FF]" />
               </div>
-              <h2 className="text-3xl font-bold text-[#0A0A0A] mb-4">Encryption & Data Protection</h2>
-              <p className="text-[#6B7280] mb-4">
+              <h2 className="text-3xl font-bold text-white mb-4">Encryption & Data Protection</h2>
+              <p className="text-gray-400 mb-4 leading-relaxed">
                 All data transmitted to and from SecureEscrow is encrypted using AES-256 bit encryption and TLS 1.3 protocols. This is the same level of security used by top financial institutions globally.
               </p>
-              <p className="text-[#6B7280]">
+              <p className="text-gray-400 leading-relaxed">
                 Sensitive information such as identity documents and financial details are tokenized and stored in heavily guarded, distributed databases with strict access controls.
               </p>
             </div>
-            <div className="bg-[#FAFAFA] p-8 border border-[#E5E5E5] rounded-lg">
+            <div className="bg-white/5 p-8 border border-white/10 rounded-lg">
               <ul className="space-y-4">
-                <li className="flex items-center"><CheckCircle className="w-5 h-5 text-[#00C853] mr-3" /> AES-256 Encryption</li>
-                <li className="flex items-center"><CheckCircle className="w-5 h-5 text-[#00C853] mr-3" /> TLS 1.3 Transit Security</li>
-                <li className="flex items-center"><CheckCircle className="w-5 h-5 text-[#00C853] mr-3" /> Data Tokenization</li>
-                <li className="flex items-center"><CheckCircle className="w-5 h-5 text-[#00C853] mr-3" /> Regular Penetration Testing</li>
+                <li className="flex items-center text-gray-300"><CheckCircle className="w-5 h-5 text-[#00C853] mr-3" /> AES-256 Encryption</li>
+                <li className="flex items-center text-gray-300"><CheckCircle className="w-5 h-5 text-[#00C853] mr-3" /> TLS 1.3 Transit Security</li>
+                <li className="flex items-center text-gray-300"><CheckCircle className="w-5 h-5 text-[#00C853] mr-3" /> Data Tokenization</li>
+                <li className="flex items-center text-gray-300"><CheckCircle className="w-5 h-5 text-[#00C853] mr-3" /> Regular Penetration Testing</li>
               </ul>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="py-16 md:py-24 bg-[#FAFAFA]">
+      <section className="py-16 md:py-24 bg-dark text-white border-t border-white/10">
         <div className="container mx-auto px-4 max-w-5xl">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center flex-row-reverse">
-            <div className="order-2 md:order-1 bg-white p-8 border border-[#E5E5E5] rounded-lg">
+            <div className="order-2 md:order-1 bg-white/5 p-8 border border-white/10 rounded-lg">
               <ul className="space-y-4">
-                <li className="flex items-center"><CheckCircle className="w-5 h-5 text-[#00C853] mr-3" /> Dedicated Trust Accounts</li>
-                <li className="flex items-center"><CheckCircle className="w-5 h-5 text-[#00C853] mr-3" /> Non-Commingled Funds</li>
-                <li className="flex items-center"><CheckCircle className="w-5 h-5 text-[#00C853] mr-3" /> FDIC Insured Partner Banks</li>
-                <li className="flex items-center"><CheckCircle className="w-5 h-5 text-[#00C853] mr-3" /> Daily Reconciliation</li>
+                <li className="flex items-center text-gray-300"><CheckCircle className="w-5 h-5 text-[#00C853] mr-3" /> Dedicated Trust Accounts</li>
+                <li className="flex items-center text-gray-300"><CheckCircle className="w-5 h-5 text-[#00C853] mr-3" /> Non-Commingled Funds</li>
+                <li className="flex items-center text-gray-300"><CheckCircle className="w-5 h-5 text-[#00C853] mr-3" /> FDIC Insured Partner Banks</li>
+                <li className="flex items-center text-gray-300"><CheckCircle className="w-5 h-5 text-[#00C853] mr-3" /> Daily Reconciliation</li>
               </ul>
             </div>
             <div className="order-1 md:order-2">
               <div className="w-12 h-12 bg-[#E8EFFF] rounded-full flex items-center justify-center mb-6">
                 <Server className="w-6 h-6 text-[#0052FF]" />
               </div>
-              <h2 className="text-3xl font-bold text-[#0A0A0A] mb-4">Fund Segregation</h2>
-              <p className="text-[#6B7280] mb-4">
+              <h2 className="text-3xl font-bold text-white mb-4">Fund Segregation</h2>
+              <p className="text-gray-400 mb-4 leading-relaxed">
                 Client funds are never commingled with our operating capital. All escrowed money is held securely in dedicated, non-interest-bearing trust accounts at top-tier, insured partner banks.
               </p>
-              <p className="text-[#6B7280]">
+              <p className="text-gray-400 leading-relaxed">
                 This absolute segregation ensures that your money is protected and immediately available for release the moment transaction terms are met.
               </p>
             </div>
@@ -113,7 +106,7 @@ export default function SecurityPage() {
       <CTASection 
         title="Questions about security?"
         subtitle="Our security team is ready to provide any additional documentation or answer your specific compliance questions."
-        cta={{ label: "Contact Security Team", href: "/contact" }}
+        primaryCTA={{ text: "Contact Security Team", href: "/contact" }}
       />
     </main>
   );

@@ -1,6 +1,5 @@
 import React from 'react';
 import { cn } from '@/lib/utils';
-import { StatCard } from '@/components/ui/StatCard';
 
 export interface StatsStripProps {
   stats: Array<{ value: string; label: string }>;

@@ -4,6 +4,7 @@ import { Hero } from '@/components/sections/Hero';
 import { Card } from '@/components/ui/Card';
 import { CTASection } from '@/components/sections/CTASection';
 import { services } from '@/lib/data/services';
+import * as LucideIcons from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Services | SecureEscrow',
@@ -22,11 +23,11 @@ export default function ServicesPage() {
         subtitle="Discover how SecureEscrow protects your investments, whether you're buying a digital asset or hiring a contractor."
       />
 
-      <section className="py-16 md:py-24">
+      <section className="py-16 md:py-24 bg-[#FAFAFA] border-y border-border">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {services.map((service) => {
-              const Icon = service.icon;
+              const Icon = (LucideIcons as any)[service.icon] || LucideIcons.HelpCircle;
               return (
                 <Link key={service.slug} href={`/services/${service.slug}`} className="block h-full group">
                   <Card className="h-full p-8 transition-shadow hover:shadow-lg border-[#E5E5E5] flex flex-col">
@@ -49,7 +50,7 @@ export default function ServicesPage() {
       <CTASection 
         title="Need a custom escrow solution?"
         subtitle="Talk to our team about tailored setups for high-volume or complex transactions."
-        cta={{ label: "Talk to Sales", href: "/contact" }}
+        primaryCTA={{ text: "Talk to Sales", href: "/contact" }}
       />
     </main>
   );

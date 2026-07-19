@@ -4,7 +4,7 @@ import { Card } from '@/components/ui/Card';
 import { Accordion } from '@/components/ui/Accordion';
 import { CTASection } from '@/components/sections/CTASection';
 import { Check } from 'lucide-react';
-import { pricing } from '@/lib/data/pricing';
+import { pricingTiers } from '@/lib/data/pricing';
 
 export const metadata: Metadata = {
   title: 'Pricing | SecureEscrow',
@@ -16,10 +16,10 @@ export const metadata: Metadata = {
 };
 
 const PRICING_FAQ = [
-  { question: "Who pays the escrow fee?", answer: "The fee can be paid by the buyer, the seller, or split 50/50 between both parties. This is decided during the initial agreement phase." },
-  { question: "Are there any hidden fees?", answer: "No. Our pricing is completely transparent. The percentage fee shown is the only fee you pay for the escrow service. Standard banking transfer fees may apply depending on your financial institution." },
-  { question: "How is the fee calculated?", answer: "The fee is calculated as a percentage of the total transaction amount. Larger transactions benefit from lower percentage rates." },
-  { question: "What happens to the fee if the transaction is cancelled?", answer: "If a transaction is cancelled before funds are secured, no fee is charged. If funds are already in escrow and both parties agree to cancel, the escrow fee is typically non-refundable." },
+  { title: "Who pays the escrow fee?", content: "The fee can be paid by the buyer, the seller, or split 50/50 between both parties. This is decided during the initial agreement phase." },
+  { title: "Are there any hidden fees?", content: "No. Our pricing is completely transparent. The percentage fee shown is the only fee you pay for the escrow service. Standard banking transfer fees may apply depending on your financial institution." },
+  { title: "How is the fee calculated?", content: "The fee is calculated as a percentage of the total transaction amount. Larger transactions benefit from lower percentage rates." },
+  { title: "What happens to the fee if the transaction is cancelled?", content: "If a transaction is cancelled before funds are secured, no fee is charged. If funds are already in escrow and both parties agree to cancel, the escrow fee is typically non-refundable." },
 ];
 
 export default function PricingPage() {
@@ -33,7 +33,7 @@ export default function PricingPage() {
       <section className="py-16 md:py-24 bg-[#FAFAFA]">
         <div className="container mx-auto px-4 max-w-6xl">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {pricing.map((tier) => (
+            {pricingTiers.map((tier) => (
               <Card key={tier.name} className="p-8 border-[#E5E5E5] flex flex-col h-full">
                 <h3 className="text-xl font-bold text-[#0A0A0A] mb-2">{tier.name}</h3>
                 <div className="text-sm text-[#6B7280] mb-6 font-medium">{tier.range}</div>
@@ -68,7 +68,7 @@ export default function PricingPage() {
       <CTASection 
         title="Have questions about pricing?"
         subtitle="Talk to us to find the best plan for your high-volume or enterprise needs."
-        cta={{ label: "Talk to Sales", href: "/contact" }}
+        primaryCTA={{ text: "Talk to Sales", href: "/contact" }}
       />
     </main>
   );

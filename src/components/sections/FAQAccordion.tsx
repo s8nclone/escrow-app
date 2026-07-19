@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react';
-import { useUIStore } from '@/store/uiStore';
+import { useUIStore } from '@/store/useUIStore';
 import { Tabs } from '@/components/ui/Tabs';
 import { Accordion } from '@/components/ui/Accordion';
 import { cn } from '@/lib/utils';
@@ -15,17 +15,18 @@ export interface FAQAccordionProps {
 export function FAQAccordion({ faqs, categories, className }: FAQAccordionProps) {
   const { activeFaqCategory, setActiveFaqCategory } = useUIStore();
 
-  const tabs = categories.map((cat) => ({ label: cat, value: cat }));
+  const tabs = categories.map((cat) => ({ label: cat, value: cat.toLowerCase() }));
   
   // Set initial category if none selected but we have categories
   React.useEffect(() => {
-    if (categories.length > 0 && !categories.includes(activeFaqCategory)) {
-      setActiveFaqCategory(categories[0]);
+    const lowerCategories = categories.map(c => c.toLowerCase());
+    if (categories.length > 0 && !lowerCategories.includes(activeFaqCategory)) {
+      setActiveFaqCategory(categories[0].toLowerCase());
     }
   }, [categories, activeFaqCategory, setActiveFaqCategory]);
 
   const filteredFaqs = faqs
-    .filter((faq) => faq.category === activeFaqCategory)
+    .filter((faq) => faq.category.toLowerCase() === activeFaqCategory.toLowerCase())
     .map((faq) => ({ title: faq.question, content: faq.answer }));
 
   return (

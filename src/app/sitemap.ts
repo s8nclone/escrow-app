@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next';
-import { blog, services } from '@/lib/data';
+import { blogPosts } from '@/lib/data/blog';
+import { services } from '@/lib/data/services';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://secureescrow.com';
@@ -25,7 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  const blogPages = blog.map((post) => ({
+  const blogPages = blogPosts.map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
     lastModified: new Date().toISOString(),
     changeFrequency: 'weekly' as const,

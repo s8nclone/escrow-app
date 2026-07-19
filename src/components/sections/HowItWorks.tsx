@@ -3,7 +3,7 @@ import { Stepper } from '@/components/ui/Stepper';
 import { cn } from '@/lib/utils';
 
 export interface HowItWorksProps {
-  steps: Array<{ number: number; title: string; description: string; icon?: string }>;
+  steps: Array<{ title: string; description: string; icon?: string }>;
   className?: string;
 }
 

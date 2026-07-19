@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { Badge } from '@/components/ui/Badge';
-import { blog } from '@/lib/data';
+import { blogPosts } from '@/lib/data/blog';
 
 export const metadata: Metadata = {
   title: 'Blog & Resources - SecureEscrow',
@@ -17,12 +17,12 @@ export default function BlogListingPage() {
       </div>
 
       <div className="max-w-6xl mx-auto px-4 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {blog.map((post) => (
+        {blogPosts.map((post) => (
           <div key={post.slug} className="bg-white border border-border rounded-xl overflow-hidden shadow-sm flex flex-col">
             <div className="bg-dark/5 h-48 rounded-t-xl w-full"></div>
             <div className="p-6 flex flex-col flex-grow">
               <div className="flex items-center justify-between mb-4">
-                <Badge variant="secondary">{post.category}</Badge>
+                <Badge variant="default">{post.category}</Badge>
                 <span className="text-sm text-text-muted">{post.date}</span>
               </div>
               <h2 className="text-xl font-bold mb-3 text-dark">{post.title}</h2>

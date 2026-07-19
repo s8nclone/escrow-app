@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { motion, AnimatePresence } from 'framer-motion';
 
 export interface AccordionProps {
   items: Array<{ title: string; content: string }>;
@@ -32,14 +33,21 @@ export function Accordion({ items, className }: AccordionProps) {
                 className={cn('w-5 h-5 text-muted transition-transform duration-200', isOpen && 'rotate-180')}
               />
             </button>
-            <div
-              className={cn(
-                'overflow-hidden transition-all duration-300 ease-in-out',
-                isOpen ? 'max-h-96 pb-4 opacity-100' : 'max-h-0 opacity-0'
+            <AnimatePresence initial={false}>
+              {isOpen && (
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: 'auto', opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.25, ease: 'easeInOut' }}
+                  className="overflow-hidden"
+                >
+                  <div className="pb-4">
+                    <p className="text-muted leading-relaxed">{item.content}</p>
+                  </div>
+                </motion.div>
               )}
-            >
-              <p className="text-muted">{item.content}</p>
-            </div>
+            </AnimatePresence>
           </div>
         );
       })}

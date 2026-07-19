@@ -1,36 +1,92 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SecureEscrow — Public Marketing Website
 
-## Getting Started
+SecureEscrow is a modern, premium public marketing website for a high-value transaction escrow services platform. The application is built with a typography-led, flat design aesthetic matching top-tier fintech teams, prioritizing precision, legibility, and high trust.
 
-First, run the development server:
+## 🚀 Technology Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Framework:** Next.js (App Router, Turbopack enabled)
+- **Language:** TypeScript (strict mode)
+- **Styling:** Tailwind CSS v4
+- **Animations:** Framer Motion (fluid viewport staggered entrances, smooth accordion expands)
+- **State Management:** Zustand (UI state)
+- **Forms & Validation:** React Hook Form + Zod validation
+- **Icons:** Lucide React + optimized custom inline social SVGs
+- **Fonts:** Manrope Variable Font (via `next/font`)
+
+---
+
+## 📂 Project Architecture
+
+```text
+src/
+├── app/
+│   ├── (marketing)/          # Marketing routes (layout-grouped)
+│   │   ├── page.tsx          # Homepage
+│   │   ├── about/            # About Page
+│   │   ├── blog/             # Blog list & SSG dynamic posts
+│   │   ├── contact/          # Contact form page
+│   │   ├── faq/              # Interactive FAQ accordion
+│   │   ├── how-it-works/     # Flow diagrams & stepper guides
+│   │   ├── pricing/          # Tiered fees calculator
+│   │   ├── security/         # Compliance & protection details
+│   │   └── services/         # Interactive solutions catalog
+│   ├── api/contact/          # Contact handler endpoint
+│   ├── layout.tsx            # Global layout (Manrope variable setup)
+│   ├── sitemap.ts            # Dynamic SEO sitemap
+│   └── robots.ts             # SEO crawl config
+├── components/
+│   ├── layout/               # Global Navbar & Footer
+│   ├── sections/             # Modular landing blocks (Hero, Features, Badges)
+│   └── ui/                   # Reusable atomic controls (Button, Card, Accordion)
+├── lib/
+│   ├── data/                 # Mock catalogs (services, posts, plans)
+│   ├── api-client.ts         # Typed Axios client wrapper
+│   ├── store.ts              # Global zustand store
+│   └── validation.ts         # Contact schemas
+└── providers/
+    └── QueryProvider.tsx     # TanStack React Query context
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🎨 Design System & Colors
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+We adhere to a strict, flat-design color palette (no gradients, sharp boundaries, precise spacing):
 
-## Learn More
+- **Primary Blue (`#0052FF`):** Actions, dynamic state highlights, and structural focus.
+- **Dark Neutral (`#0A0A0A`):** Core header texts, dark sections, and footers.
+- **Light Slate (`#FAFAFA` / `#F5F5F5`):** Alternating block backgrounds and borders.
+- **Accent Green (`#00C853` / `#0D9488`):** Payouts, checkmarks, and positive confirmations.
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## ✨ Features & Visual Design Polish
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. **Cinematic Typographical Banner:** An immersive `90vh` dark statement block on the homepage reading: *"You focus on closing key deals — we'll handle the **trust**, **security**, and **instant payouts** behind **every transaction**"* using our exact brand colors and rectangular button variants.
+2. **Scroll-triggered Staggers:** Dynamic viewport entry staggers on the homepage hero, feature grids, and stepper progressions using Framer Motion spring mechanics.
+3. **Adaptive Fixed Navigation:** Path-aware navigation links that render in light text over dark layouts (like homepage, contact, and blog heroes) and smoothly transition to a white frosted-glass style on scroll.
+4. **Next.js dynamic routes:** All parameters are asynchronously handled (`await params`) for services and blog posts to match Next.js standards.
+5. **SEO & Legal Footnotes:** An 11-point fine-print interactive `Disclaimers` catalog at the footer of the homepage for enterprise compliance realism.
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🛠️ Getting Started
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Development
+First, install the node dependencies:
+```bash
+npm install
+```
+
+Start the development server:
+```bash
+npm run dev
+```
+Open [http://localhost:3000](http://localhost:3000) with your browser to view the application.
+
+### Production Build
+Generate the optimized static build:
+```bash
+npm run build
+```
+This generates 25 highly optimized dynamic and static routes (SSG pre-rendered).

@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { services } from '@/lib/data/services';
 import { CTASection } from '@/components/sections/CTASection';
-import { CheckCircle2, ArrowLeft } from 'lucide-react';
+import * as LucideIcons from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 
 export async function generateStaticParams() {
@@ -12,8 +12,9 @@ export async function generateStaticParams() {
   }));
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const service = services.find(s => s.slug === params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const service = services.find(s => s.slug === slug);
   
   if (!service) {
     return { title: 'Service Not Found' };
@@ -25,21 +26,22 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   };
 }
 
-export default function ServiceDetailPage({ params }: { params: { slug: string } }) {
-  const service = services.find(s => s.slug === params.slug);
+export default async function ServiceDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const service = services.find(s => s.slug === slug);
 
   if (!service) {
     notFound();
   }
 
-  const Icon = service.icon;
+  const Icon = (LucideIcons as any)[service.icon] || LucideIcons.HelpCircle;
 
   return (
     <main className="flex flex-col min-h-screen">
       <section className="py-16 md:py-24 bg-[#FAFAFA] border-b border-[#E5E5E5]">
         <div className="container mx-auto px-4 max-w-4xl">
           <Link href="/services" className="inline-flex items-center text-[#6B7280] hover:text-[#0A0A0A] mb-8 transition-colors">
-            <ArrowLeft className="w-4 h-4 mr-2" /> Back to Services
+            <LucideIcons.ArrowLeft className="w-4 h-4 mr-2" /> Back to Services
           </Link>
           <div className="flex items-center mb-6">
             <div className="w-16 h-16 rounded-full bg-[#E8EFFF] flex items-center justify-center mr-6">
@@ -61,7 +63,7 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
               <ul className="space-y-4">
                 {(service.features || ['Secure holding of funds', 'Verified delivery tracking', 'Dispute resolution included', 'Dedicated support']).map((feature, i) => (
                   <li key={i} className="flex items-start">
-                    <CheckCircle2 className="w-6 h-6 text-[#00C853] mr-3 shrink-0 mt-0.5" />
+                    <LucideIcons.CheckCircle2 className="w-6 h-6 text-[#00C853] mr-3 shrink-0 mt-0.5" />
                     <span className="text-[#6B7280]">{feature}</span>
                   </li>
                 ))}
@@ -87,7 +89,7 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
       <CTASection 
         title="Ready to secure your next transaction?"
         subtitle={`Use SecureEscrow for your ${service.title.toLowerCase()} and transact with peace of mind.`}
-        cta={{ label: "Get a Quote", href: "/contact" }}
+        primaryCTA={{ text: "Get a Quote", href: "/contact" }}
       />
     </main>
   );

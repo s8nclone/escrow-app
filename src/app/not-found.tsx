@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { Button } from '@/components/ui/Button';
 
 export default function NotFound() {
@@ -10,12 +9,8 @@ export default function NotFound() {
         The page you're looking for doesn't exist or has been moved.
       </p>
       <div className="flex items-center gap-4">
-        <Button asChild>
-          <Link href="/">Go Home</Link>
-        </Button>
-        <Button variant="outline" asChild>
-          <Link href="/contact">Contact Support</Link>
-        </Button>
+        <Button href="/">Go Home</Button>
+        <Button variant="outline" href="/contact">Contact Support</Button>
       </div>
     </main>
   );

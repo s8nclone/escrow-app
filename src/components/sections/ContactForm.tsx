@@ -2,23 +2,13 @@
 
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
-// Note: In a real environment, you'd import zodResolver and schemas:
-// import { zodResolver } from '@hookform/resolvers/zod';
-// import { contactFormSchema, type ContactFormData } from '@/lib/validators/contact';
-// import { useContactMutation } from '@/hooks/useContactMutation';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { contactSchema, type ContactFormData } from '@/lib/validators/contact';
 import { Input } from '@/components/ui/Input';
 import { Textarea } from '@/components/ui/Textarea';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { cn } from '@/lib/utils';
-
-// Mock types for demonstration since schema isn't provided here
-type ContactFormData = {
-  name: string;
-  email: string;
-  subject: string;
-  message: string;
-};
 
 export interface ContactFormProps {
   className?: string;
@@ -35,7 +25,7 @@ export function ContactForm({ className }: ContactFormProps) {
     formState: { errors, isSubmitting },
     reset,
   } = useForm<ContactFormData>({
-    // resolver: zodResolver(contactFormSchema),
+    resolver: zodResolver(contactSchema),
   });
 
   // const { mutateAsync } = useContactMutation();

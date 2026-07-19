@@ -9,6 +9,8 @@ import { CTASection } from '@/components/sections/CTASection';
 import { TestimonialCard } from '@/components/ui/TestimonialCard';
 import { services } from '@/lib/data/services';
 import { testimonials } from '@/lib/data/testimonials';
+import { TypographicalBanner } from '@/components/sections/TypographicalBanner';
+import { Disclaimers } from '@/components/sections/Disclaimers';
 
 export const metadata: Metadata = {
   title: 'SecureEscrow | Your money stays safe until both sides deliver',
@@ -25,8 +27,9 @@ export default function HomePage() {
       <Hero 
         title="Your money stays safe until both sides deliver"
         subtitle="SecureEscrow protects buyers and sellers in every transaction — from freelance projects to real estate deals."
-        primaryCTA={{ label: "Start an Escrow", href: "/contact" }}
-        secondaryCTA={{ label: "See How It Works", href: "/how-it-works" }}
+        primaryCTA={{ text: "Start an Escrow", href: "/contact" }}
+        secondaryCTA={{ text: "See How It Works", href: "/how-it-works" }}
+        variant="dark"
       />
       
       <TrustBar />
@@ -40,20 +43,20 @@ export default function HomePage() {
         ]}
       />
 
-      <section className="py-16 md:py-24 bg-[#FAFAFA]">
+      <div className="py-20 bg-[#FAFAFA] border-y border-border">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-[#0A0A0A] mb-4">Escrow Solutions for Every Need</h2>
             <p className="text-lg text-[#6B7280]">Secure transactions tailored to your specific industry.</p>
           </div>
-          <FeatureGrid features={services.slice(0, 5).map(service => ({
+          <FeatureGrid className="py-0" features={services.slice(0, 5).map(service => ({
             title: service.title,
             description: service.shortDescription,
             icon: service.icon,
             href: `/services/${service.slug}`
           }))} />
         </div>
-      </section>
+      </div>
 
       {/* Illustrative figures for demonstration */}
       <StatsStrip 
@@ -65,14 +68,7 @@ export default function HomePage() {
         ]}
       />
 
-      <section className="py-16 md:py-24">
-        <div className="container mx-auto px-4 text-center">
-          <SecurityBadges 
-            title="Bank-Level Security You Can Trust"
-            subtitle="We implement the highest security standards to ensure your funds and data are always protected."
-          />
-        </div>
-      </section>
+      <SecurityBadges />
 
       <section className="py-16 md:py-24 bg-[#FAFAFA]">
         <div className="container mx-auto px-4">
@@ -82,17 +78,22 @@ export default function HomePage() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {testimonials.slice(0, 3).map((testimonial, i) => (
-              <TestimonialCard key={i} testimonial={testimonial} />
+              <TestimonialCard key={i} {...testimonial} />
             ))}
           </div>
         </div>
       </section>
 
+      <TypographicalBanner />
+
+      <Disclaimers />
+      
       <CTASection 
         title="Ready to transact with confidence?"
         subtitle="Join thousands of businesses and individuals who trust SecureEscrow."
-        cta={{ label: "Start an Escrow", href: "/contact" }}
+        primaryCTA={{ text: "Start an Escrow", href: "/contact" }}
       />
+
     </main>
   );
 }

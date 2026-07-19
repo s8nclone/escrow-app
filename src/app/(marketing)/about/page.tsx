@@ -41,19 +41,19 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="py-16 md:py-24 bg-[#FAFAFA]">
+      <div className="py-20 bg-[#FAFAFA] border-y border-border">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-[#0A0A0A]">Our Core Values</h2>
           </div>
-          <FeatureGrid features={[
-            { title: 'Integrity', description: 'We hold ourselves to the highest ethical standards in every transaction we facilitate.', icon: Shield },
-            { title: 'Transparency', description: 'Clear processes, no hidden fees, and honest communication at every step.', icon: Target },
-            { title: 'Security', description: 'Bank-level encryption and rigorous protocols to protect your funds and data.', icon: Zap },
-            { title: 'Innovation', description: 'Constantly improving our technology to make escrow simpler and faster.', icon: Users },
+          <FeatureGrid className="py-0" features={[
+            { title: 'Integrity', description: 'We hold ourselves to the highest ethical standards in every transaction we facilitate.', icon: 'Shield' },
+            { title: 'Transparency', description: 'Clear processes, no hidden fees, and honest communication at every step.', icon: 'Target' },
+            { title: 'Security', description: 'Bank-level encryption and rigorous protocols to protect your funds and data.', icon: 'Zap' },
+            { title: 'Innovation', description: 'Constantly improving our technology to make escrow simpler and faster.', icon: 'Users' },
           ]} />
         </div>
-      </section>
+      </div>
 
       <section className="py-16 md:py-24">
         <div className="container mx-auto px-4">
@@ -81,10 +81,10 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="py-16 md:py-24 bg-[#FAFAFA]">
+      <section className="py-16 md:py-24 bg-[#FAFAFA] border-y border-border">
         <div className="container mx-auto px-4 max-w-4xl text-center">
           <h2 className="text-2xl font-bold text-[#0A0A0A] mb-4">Licensing & Compliance</h2>
-          <p className="text-[#6B7280]">
+          <p className="text-[#6B7280] leading-relaxed">
             SecureEscrow operates as a licensed financial intermediary in multiple jurisdictions. We maintain strict compliance with all relevant financial regulations, including rigorous KYC (Know Your Customer) and AML (Anti-Money Laundering) procedures to ensure the safety and legality of all transactions processed through our platform.
           </p>
         </div>
@@ -93,7 +93,7 @@ export default function AboutPage() {
       <CTASection 
         title="Want to learn more?"
         subtitle="Get in touch with our team to discuss how SecureEscrow can help you."
-        cta={{ label: "Get in Touch", href: "/contact" }}
+        primaryCTA={{ text: "Get in Touch", href: "/contact" }}
       />
     </main>
   );

@@ -84,6 +84,11 @@ export function Footer() {
             Licensed and regulated escrow service.
           </p>
         </div>
+        <div className="mt-6 pt-6 border-t border-gray-900 text-center md:text-left">
+          <p className="text-[11px] text-gray-500 leading-relaxed">
+            SecureEscrow is a financial technology platform, not a bank. Escrow services are provided by our licensed partner banks. All client funds are held securely in dedicated FBO (For Benefit Of) accounts at FDIC/NDIC-insured partner banks, providing pass-through deposit insurance protection up to applicable regulatory limits per depositor.
+          </p>
+        </div>
       </div>
     </footer>
   );

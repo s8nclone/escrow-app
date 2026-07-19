@@ -3,54 +3,41 @@ import { PricingTier } from '@/types';
 export const pricingTiers: PricingTier[] = [
   {
     id: 'p1',
-    name: 'Micro',
-    range: '$0 - $5,000',
-    percentage: 3.25,
-    description: 'Ideal for freelance gigs, small digital goods, and standard retail purchases.',
+    name: 'Standard',
+    range: '₦0 - ₦1,000,000',
+    percentage: 1.5,
+    description: 'Perfect for general merchandise, freelance milestones, and standard digital goods.',
     features: [
-      'Standard email support',
-      'Credit card & ACH deposits',
-      'Basic dispute resolution',
-      '7-day inspection period max'
+      'Standard support response',
+      'Bank Transfer & Card deposits',
+      'Standard dispute resolution',
+      'Flexible inspection periods'
     ]
   },
   {
     id: 'p2',
-    name: 'Standard',
-    range: '$5,001 - $25,000',
-    percentage: 2.5,
-    description: 'Perfect for used vehicles, premium domain names, and larger project milestones.',
+    name: 'Premium',
+    range: 'Over ₦1,000,000',
+    percentage: 1.0,
+    description: 'Designed for high-value classic cars, machinery, and larger commercial contracts.',
     features: [
-      'Priority email support',
-      'Wire transfer required',
-      'Advanced document verification',
-      '14-day inspection period max'
+      'Priority email & chat support',
+      'Fast wire processing',
+      'Advanced compliance checks',
+      'Assigned transaction coordinator'
     ]
   },
   {
     id: 'p3',
-    name: 'Premium',
-    range: '$25,001 - $100,000',
-    percentage: 1.5,
-    description: 'Designed for heavy machinery, luxury goods, and small business acquisitions.',
-    features: [
-      'Dedicated phone support',
-      'Expedited wire processing',
-      'Title & lien check included',
-      'Custom inspection terms'
-    ]
-  },
-  {
-    id: 'p4',
     name: 'Enterprise',
-    range: 'Over $100,000',
-    percentage: 0.89,
-    description: 'Tailored for real estate, international trade, and corporate M&A.',
+    range: 'Bespoke volume tiers',
+    percentage: 0,
+    description: 'Tailored for real estate deals, corporate M&A, and high-frequency platforms.',
     features: [
-      'Assigned transaction officer',
-      'Custom legal addendums',
-      'Multi-currency support',
-      'On-site arbitration if needed'
+      'Dedicated operations lead',
+      'Custom legal escrow addendums',
+      'Volume fee discounts',
+      'Bespoke settlement API access'
     ]
   }
 ];

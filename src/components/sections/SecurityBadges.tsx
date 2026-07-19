@@ -63,6 +63,15 @@ export function SecurityBadges({ className }: SecurityBadgesProps) {
             );
           })}
         </div>
+        <div className="mt-16 bg-[#0052FF] text-white rounded-xl p-6 md:p-8 text-left max-w-4xl mx-auto flex flex-col sm:flex-row items-start gap-4 shadow-md">
+          <Landmark className="w-6 h-6 shrink-0 mt-0.5 text-white" />
+          <div>
+            <h4 className="font-bold text-sm mb-1.5 uppercase tracking-wider">FBO Deposit Protection Notice</h4>
+            <p className="text-xs text-white/90 leading-relaxed">
+              SecureEscrow is a financial technology platform, not a bank. Escrow services are provided by our licensed partner banks. All client funds are held securely in dedicated FBO (For Benefit Of) accounts at FDIC/NDIC-insured partner banks, providing pass-through deposit insurance protection up to applicable regulatory limits per depositor.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
   );

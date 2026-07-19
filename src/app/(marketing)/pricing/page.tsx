@@ -3,8 +3,10 @@ import { Hero } from '@/components/sections/Hero';
 import { Card } from '@/components/ui/Card';
 import { Accordion } from '@/components/ui/Accordion';
 import { CTASection } from '@/components/sections/CTASection';
+import { Button } from '@/components/ui/Button';
 import { Check } from 'lucide-react';
 import { pricingTiers } from '@/lib/data/pricing';
+import { FeeCalculator } from '@/components/sections/FeeCalculator';
 
 export const metadata: Metadata = {
   title: 'Pricing | SecureEscrow',
@@ -16,9 +18,9 @@ export const metadata: Metadata = {
 };
 
 const PRICING_FAQ = [
-  { title: "Who pays the escrow fee?", content: "The fee can be paid by the buyer, the seller, or split 50/50 between both parties. This is decided during the initial agreement phase." },
-  { title: "Are there any hidden fees?", content: "No. Our pricing is completely transparent. The percentage fee shown is the only fee you pay for the escrow service. Standard banking transfer fees may apply depending on your financial institution." },
-  { title: "How is the fee calculated?", content: "The fee is calculated as a percentage of the total transaction amount. Larger transactions benefit from lower percentage rates." },
+  { title: "Who pays the escrow fee?", content: "The fee can be paid by the buyer, the seller, or split 50/50 between both parties. You can choose your preference when starting the transaction." },
+  { title: "Are there any hidden fees?", content: "No. Our pricing is completely transparent. The percentage fee calculated is the only fee you pay for the escrow service. Standard banking transfer fees may apply depending on your financial institution." },
+  { title: "How is the fee calculated?", content: "The fee is calculated as a percentage of the total transaction amount. Transactions above ₦1,000,000 benefit from a lower 1.0% rate, and standard transactions are charged at 1.5%." },
   { title: "What happens to the fee if the transaction is cancelled?", content: "If a transaction is cancelled before funds are secured, no fee is charged. If funds are already in escrow and both parties agree to cancel, the escrow fee is typically non-refundable." },
 ];
 
@@ -27,17 +29,19 @@ export default function PricingPage() {
     <main className="flex flex-col min-h-screen">
       <Hero 
         title="Transparent pricing, no hidden fees"
-        subtitle="Pay a simple percentage based on your transaction size. The larger the transaction, the lower the rate."
+        subtitle="Simple, tier-based pricing in Naira. The larger the transaction, the lower the rate."
       />
 
       <section className="py-16 md:py-24 bg-[#FAFAFA]">
         <div className="container mx-auto px-4 max-w-6xl">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {pricingTiers.map((tier) => (
-              <Card key={tier.name} className="p-8 border-[#E5E5E5] flex flex-col h-full">
+              <Card key={tier.name} className="p-8 border-[#E5E5E5] flex flex-col h-full bg-white">
                 <h3 className="text-xl font-bold text-[#0A0A0A] mb-2">{tier.name}</h3>
                 <div className="text-sm text-[#6B7280] mb-6 font-medium">{tier.range}</div>
-                <div className="text-4xl font-bold text-[#0052FF] mb-8">{tier.percentage}%</div>
+                <div className="text-4xl font-bold text-[#0052FF] mb-8">
+                  {tier.percentage > 0 ? `${tier.percentage}%` : 'Custom'}
+                </div>
                 
                 <ul className="space-y-4 flex-grow mb-8">
                   {tier.features.map((feature, i) => (
@@ -47,14 +51,20 @@ export default function PricingPage() {
                     </li>
                   ))}
                 </ul>
-                <button className="w-full py-3 px-4 bg-[#0A0A0A] text-white font-medium rounded-md hover:bg-gray-800 transition-colors">
-                  Get Started
-                </button>
+                <Button 
+                  href="/contact" 
+                  variant={tier.name === 'Premium' ? 'primary' : 'secondary'}
+                  className="w-full"
+                >
+                  {tier.percentage > 0 ? 'Get Started' : 'Contact Sales'}
+                </Button>
               </Card>
             ))}
           </div>
         </div>
       </section>
+
+      <FeeCalculator />
 
       <section className="py-16 md:py-24">
         <div className="container mx-auto px-4 max-w-3xl">

@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import { Hero } from '@/components/sections/Hero';
 import { FAQAccordion } from '@/components/sections/FAQAccordion';
 import { CTASection } from '@/components/sections/CTASection';
-import { faqs } from '@/lib/data/faq';
+import { faqs } from '@/data/faq';
 
 export const metadata: Metadata = {
   title: 'FAQ - SecureEscrow',

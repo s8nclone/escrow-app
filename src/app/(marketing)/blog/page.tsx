@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
-import { Badge } from '@/components/ui/Badge';
-import { blogPosts } from '@/lib/data/blog';
+import { Badge } from '@/components/ui/badge';
+import { blogPosts } from '@/data/blog';
 
 export const metadata: Metadata = {
   title: 'Blog & Resources - SecureEscrow',

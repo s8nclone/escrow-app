@@ -6,9 +6,9 @@ import { HowItWorks } from '@/components/sections/HowItWorks';
 import { StatsStrip } from '@/components/sections/StatsStrip';
 import { SecurityBadges } from '@/components/sections/SecurityBadges';
 import { CTASection } from '@/components/sections/CTASection';
-import { TestimonialCard } from '@/components/ui/TestimonialCard';
-import { services } from '@/lib/data/services';
-import { testimonials } from '@/lib/data/testimonials';
+import { TestimonialCard } from '@/components/ui/testimonial-card';
+import { services } from '@/data/services';
+import { testimonials } from '@/data/testimonials';
 import { TypographicalBanner } from '@/components/sections/TypographicalBanner';
 import { Disclaimers } from '@/components/sections/Disclaimers';
 
@@ -27,7 +27,7 @@ export default function HomePage() {
       <Hero 
         title="Your money stays safe until both sides deliver"
         subtitle="SecureEscrow protects buyers and sellers in every transaction — from freelance projects to real estate deals."
-        primaryCTA={{ text: "Start an Escrow", href: "/contact" }}
+        primaryCTA={{ text: "Start an Escrow", href: "/signup" }}
         secondaryCTA={{ text: "See How It Works", href: "/how-it-works" }}
         variant="dark"
       />
@@ -91,7 +91,7 @@ export default function HomePage() {
       <CTASection 
         title="Ready to transact with confidence?"
         subtitle="Join thousands of businesses and individuals who trust SecureEscrow."
-        primaryCTA={{ text: "Start an Escrow", href: "/contact" }}
+        primaryCTA={{ text: "Start an Escrow", href: "/signup" }}
       />
 
     </main>

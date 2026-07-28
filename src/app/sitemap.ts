@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next';
-import { blogPosts } from '@/lib/data/blog';
-import { services } from '@/lib/data/services';
+import { blogPosts } from '@/data/blog';
+import { services } from '@/data/services';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://secureescrow.com';

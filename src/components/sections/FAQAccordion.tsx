@@ -2,8 +2,8 @@
 
 import React from 'react';
 import { useUIStore } from '@/store/useUIStore';
-import { Tabs } from '@/components/ui/Tabs';
-import { Accordion } from '@/components/ui/Accordion';
+import { Tabs } from '@/components/ui/tabs';
+import { Accordion } from '@/components/ui/accordion';
 import { cn } from '@/lib/utils';
 
 export interface FAQAccordionProps {

@@ -1,5 +1,5 @@
 import React from 'react';
-import { LogoMarquee } from '@/components/ui/LogoMarquee';
+import { LogoMarquee } from '@/components/ui/logo-marquee';
 import { cn } from '@/lib/utils';
 
 export interface TrustBarProps {

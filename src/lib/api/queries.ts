@@ -1,9 +1,9 @@
 import { useQuery, useMutation } from '@tanstack/react-query';
-import { faqs } from '@/lib/data/faq';
-import { testimonials } from '@/lib/data/testimonials';
-import { pricingTiers } from '@/lib/data/pricing';
-import { services } from '@/lib/data/services';
-import { blogPosts } from '@/lib/data/blog';
+import { faqs } from '@/data/faq';
+import { testimonials } from '@/data/testimonials';
+import { pricingTiers } from '@/data/pricing';
+import { services } from '@/data/services';
+import { blogPosts } from '@/data/blog';
 import { apiClient } from '@/lib/api/client';
 import { ContactFormData } from '@/types';
 

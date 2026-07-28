@@ -1,9 +1,9 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Badge } from '@/components/ui/Badge';
+import { Badge } from '@/components/ui/badge';
 import { CTASection } from '@/components/sections/CTASection';
-import { blogPosts } from '@/lib/data/blog';
+import { blogPosts } from '@/data/blog';
 
 export async function generateStaticParams() {
   return blogPosts.map((post) => ({

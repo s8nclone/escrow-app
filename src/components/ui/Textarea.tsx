@@ -1,34 +1,18 @@
-import React, { forwardRef } from 'react';
-import { cn } from '@/lib/utils';
+import * as React from "react"
 
-export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
-  label?: string;
-  error?: string;
+import { cn } from "@/lib/utils"
+
+function Textarea({ className, ...props }: React.ComponentProps<"textarea">) {
+  return (
+    <textarea
+      data-slot="textarea"
+      className={cn(
+        "flex field-sizing-content min-h-16 w-full rounded-lg border border-input bg-transparent px-2.5 py-2 text-base transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-1 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40",
+        className
+      )}
+      {...props}
+    />
+  )
 }
 
-export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
-  ({ className, label, error, id, rows = 4, ...props }, ref) => {
-    return (
-      <div className="w-full">
-        {label && (
-          <label htmlFor={id} className="block text-sm font-medium text-dark mb-1.5">
-            {label}
-          </label>
-        )}
-        <textarea
-          id={id}
-          ref={ref}
-          rows={rows}
-          className={cn(
-            'w-full px-4 py-3 rounded-lg border border-border bg-white text-dark transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary placeholder:text-muted resize-y',
-            error && 'border-error focus:border-error focus:ring-error/20',
-            className
-          )}
-          {...props}
-        />
-        {error && <p className="mt-1.5 text-sm text-error">{error}</p>}
-      </div>
-    );
-  }
-);
-Textarea.displayName = 'Textarea';
+export { Textarea }

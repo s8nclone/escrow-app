@@ -3,9 +3,9 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { Controller, useForm } from 'react-hook-form';
+import { Controller, Resolver, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { newTransactionSchema, NewTransactionFormData } from '@/lib/validators/transaction';
+import { newTransactionSchema, NewTransactionFormDataOutput } from '@/lib/validators/transaction';
 import { calculateEscrowFee } from '@/utils/feeCalculator';
 import { useTransactions } from '@/hooks/useTransactions';
 import { useAuth } from '@/hooks/useAuth';
@@ -13,11 +13,11 @@ import { useUIStore } from '@/store/useUIStore';
 import { useTransactionDraftStore } from '@/store/useTransactionDraftStore';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { Select, SelectContent, SelectItem, SelectSeparator, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Alert } from '@/components/ui/alert';
 import { Modal } from '@/components/ui/modal';
 import { Progress } from '@/components/ui/progress';
-import { FeeArrangement } from '@/types';
+import { FeeArrangement, NewTransactionFormDataInput } from '@/types';
 import {
   ArrowLeft,
   ArrowRight,
@@ -40,6 +40,13 @@ const CATEGORIES = [
   { label: 'Hardware & Solar Equipment', value: 'Hardware & Solar' },
 ]
 
+const FEE_CATEGORIES = [
+  { label: 'Buyer Pays 100% of Fee', value: 'buyer_pays' },
+  { label: 'Seller Pays 100% of Fee', value: 'seller_pays' },
+  { label: 'Shared 50 / 50 Split', value: 'shared' },
+  { label: 'Custom Split Percentage', value: 'custom' },
+]
+
 export default function NewTransactionPage() {
   const router = useRouter();
   const { user } = useAuth();
@@ -56,8 +63,8 @@ export default function NewTransactionPage() {
     watch,
     setValue,
     control,
-  } = useForm<NewTransactionFormData>({
-    resolver: zodResolver(newTransactionSchema),
+  } = useForm<NewTransactionFormDataInput, any, NewTransactionFormDataOutput>({
+    resolver: zodResolver(newTransactionSchema) as Resolver<NewTransactionFormDataInput, any, NewTransactionFormDataOutput>,
     defaultValues: {
       title: draft.title,
       description: draft.description,
@@ -104,7 +111,7 @@ export default function NewTransactionPage() {
     }
   };
 
-  const onFinalSubmit = async (data: NewTransactionFormData) => {
+  const onFinalSubmit = async (data: NewTransactionFormDataOutput) => {
     // HARD GATE ON LINK GENERATION: Must be verified to generate link!
     if (user?.kycStatus !== 'verified') {
       openVerificationModal(
@@ -244,6 +251,7 @@ export default function NewTransactionPage() {
                           name={field.name}
                           value={field.value}
                           onValueChange={field.onChange}
+                          items={CATEGORIES}
                         >
                           <SelectTrigger
                             id="category"
@@ -253,7 +261,7 @@ export default function NewTransactionPage() {
                           </SelectTrigger>
                           <SelectContent alignItemWithTrigger={false}>
                             {CATEGORIES.map((category) => (
-                              <SelectItem key={category.value} value={category.value}>
+                              <SelectItem key={category.value} value={category.value} >
                                 {category.label}
                               </SelectItem>
                             ))}
@@ -336,7 +344,7 @@ export default function NewTransactionPage() {
                         id="counterparty-email"
                         type="email"
                         placeholder="counterparty@example.com"
-                        data-invalid={fieldState.invalid}
+                        aria-invalid={fieldState.invalid}
                       />
                       <FieldDescription>
                         An invitation will be sent to this email address once generated
@@ -354,7 +362,7 @@ export default function NewTransactionPage() {
                       <Input
                         {...field}
                         id="counterparty-name"
-                        data-invalid={fieldState.invalid}
+                        aria-invalid={fieldState.invalid}
                         placeholder="e.g. James Bond"
                       />
                     </Field>
@@ -376,7 +384,8 @@ export default function NewTransactionPage() {
                         {...field}
                         id="amount"
                         type="number"
-                        data-invalid={fieldState.invalid}
+                        onChange={(e) => field.onChange(e.target.value)}
+                        aria-invalid={fieldState.invalid}
                         placeholder="50000"
                       />
                       {fieldState.invalid && (
@@ -399,22 +408,16 @@ export default function NewTransactionPage() {
                         name={field.name}
                         value={field.value}
                         onValueChange={field.onChange}
+                        items={FEE_CATEGORIES}
                       >
                         <SelectTrigger
-                          id="category"
+                          id="fee-arrangement"
                           aria-invalid={fieldState.invalid}
                         >
                           <SelectValue placeholder="Select" />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="buyer_pays">Buyer Pays 100% of Fee</SelectItem>
-                          <SelectSeparator />
-                          {[
-                            { label: 'Buyer Pays 100% of Fee', value: 'buyer_pays' },
-                            { label: 'Seller Pays 100% of Fee', value: 'seller_pays' },
-                            { label: 'Shared 50 / 50 Split', value: 'shared' },
-                            { label: 'Custom Split Percentage', value: 'custom' },
-                          ].map((category) => (
+                          {FEE_CATEGORIES.map((category) => (
                             <SelectItem key={category.value} value={category.value}>
                               {category.label}
                             </SelectItem>

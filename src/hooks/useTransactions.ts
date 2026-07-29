@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { transactionsApi } from '@/lib/api/transactions';
-import { NewTransactionFormData } from '@/lib/validators/transaction';
 import { useUIStore } from '@/store/useUIStore';
+import { NewTransactionFormDataInput } from '@/types';
 
 export function useTransactions(filters?: { status?: string; role?: string; search?: string }) {
   const queryClient = useQueryClient();
@@ -14,7 +14,7 @@ export function useTransactions(filters?: { status?: string; role?: string; sear
   });
 
   const createTransactionMutation = useMutation({
-    mutationFn: (data: NewTransactionFormData) => transactionsApi.createTransaction(data),
+    mutationFn: (data: NewTransactionFormDataInput) => transactionsApi.createTransaction(data),
     onSuccess: (newTx) => {
       queryClient.invalidateQueries({ queryKey: ['transactions'] });
       addToast({ type: 'success', message: 'Transaction link generated successfully!' });

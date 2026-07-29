@@ -1,5 +1,4 @@
-import { Transaction, TransactionStatus } from '@/types';
-import { NewTransactionFormData } from '@/lib/validators/transaction';
+import { NewTransactionFormDataInput, Transaction, TransactionStatus } from '@/types';
 import { calculateEscrowFee } from '@/utils/feeCalculator';
 import { initialMockTransactions } from './mockData';
 import { getStoredUser } from './auth';
@@ -68,7 +67,7 @@ export const transactionsApi = {
     return list.find((tx) => tx.id === id) || null;
   },
 
-  async createTransaction(data: NewTransactionFormData): Promise<Transaction> {
+  async createTransaction(data: NewTransactionFormDataInput): Promise<Transaction> {
     await delay(350);
     const user = getStoredUser();
 

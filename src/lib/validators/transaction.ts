@@ -7,15 +7,15 @@ export const newTransactionSchema = z.object({
   initiatorRole: z.enum(['buyer', 'seller'], {
     message: 'Please select your role in this transaction',
   }),
-  counterpartyEmail: z.string().email('Please enter a valid email address for the counterparty'),
+  counterpartyEmail: z.email('Please enter a valid email address for the counterparty'),
   counterpartyName: z.string().optional(),
-  amount: z.number().min(100, 'Minimum transaction amount is ₦100'),
+  amount: z.coerce.number().min(100, 'Minimum transaction amount is ₦100'),
   feeArrangement: z.enum(['buyer_pays', 'seller_pays', 'shared', 'custom']),
   customBuyerPercent: z.number().min(0).max(100).optional(),
   customSellerPercent: z.number().min(0).max(100).optional(),
 });
 
-export type NewTransactionFormData = z.infer<typeof newTransactionSchema>;
+export type NewTransactionFormDataOutput = z.output<typeof newTransactionSchema>;
 
 export const disputeSchema = z.object({
   reason: z.string().min(1, 'Please select a reason'),

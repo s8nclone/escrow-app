@@ -146,6 +146,34 @@ export interface Transaction {
   messages?: { id: string; sender: string; text: string; timestamp: string }[];
 }
 
+// export type NewTransactionFormDataInput = 
+//   Pick<Transaction, 
+//     "title" | 
+//     "description" | 
+//     "category" | 
+//     "initiatorRole" | 
+//     "counterpartyEmail" | 
+//     "amount" | 
+//     "feeArrangement" | 
+//     "counterpartyName"
+//   > & {
+//     customBuyerPercent?: number;
+//     customSellerPercent?: number;
+//   }
+
+export interface NewTransactionFormDataInput {
+  title: string;
+  description: string;
+  category: string;
+  initiatorRole: 'buyer' | 'seller';
+  counterpartyEmail: string;
+  amount: number;
+  feeArrangement: 'buyer_pays' | 'seller_pays' | 'shared' | 'custom';
+  counterpartyName?: string;
+  customBuyerPercent?: number;
+  customSellerPercent?: number;
+}
+
 export interface BankAccount {
   id: string;
   bankName: string;
